@@ -1,0 +1,58 @@
+seed: 42
+
+data:
+  train_csv: data/raw/train.csv
+  test_csv: data/raw/test.csv
+  sample_submission_csv: data/raw/sample_submission.csv
+  image_dirs:
+    - data/raw/train_images
+    - data/raw/test_images
+    - data/raw/images
+    - data/raw/frames
+  image_column: null
+  id_column: null
+  group_column: null
+  target_columns:
+    - muscle_thickness
+    - pennation_angle
+    - fascicle_length
+  num_workers: 0
+  grayscale_to_rgb: true
+
+model:
+  name: facebook/deit-small-patch16-224
+  image_size: 224
+  dropout: 0.1
+  hidden_dim: 384
+  freeze_backbone_epochs: 1
+
+augmentation:
+  train_resize: 256
+  eval_resize: 224
+  horizontal_flip_prob: 0.5
+  rotation_degrees: 8
+  affine_translate: 0.03
+
+training:
+  num_folds: 5
+  num_epochs: 8
+  batch_size: 8
+  learning_rate: 2.0e-4
+  backbone_learning_rate: 5.0e-5
+  weight_decay: 1.0e-4
+  warmup_epochs: 1
+  early_stopping_patience: 3
+  use_amp: true
+  grad_clip_norm: 1.0
+  metric_name: mean_rmse
+  save_dir: outputs/training
+
+inference:
+  batch_size: 8
+  tta: 2
+  save_dir: outputs/submission
+
+eda:
+  output_dir: outputs/eda
+  max_images_to_profile: 64
+

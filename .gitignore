@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*.pyo
+*.pyd
+*.pt
+*.pth
+*.ckpt
+*.log
+*.tmp
+*.zip
+data/raw/
+data/processed/
+outputs/
+report/*.pdf
+

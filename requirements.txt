@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.2
+Pillow>=10.0
+PyYAML>=6.0
+scikit-learn>=1.6
+matplotlib>=3.8
+torch>=2.6
+torchvision>=0.21
+transformers>=4.48
+tqdm>=4.66
+kaggle>=1.6
+reportlab>=4.2
+
